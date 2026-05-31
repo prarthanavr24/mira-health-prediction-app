@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Patient - MIRA</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">🏥 MIRA - Medical Intelligence Robotic Automation</div>
+        <a href="/" class="btn btn-secondary">← Back to Records</a>
+    </nav>
+
+    <div class="container">
+        <div class="form-card">
+            <h2 class="page-title">Add New Patient</h2>
+
+            {% if error %}
+            <div class="alert alert-error">⚠️ {{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Glucose (mg/dL)</label>
+                        <input type="number" step="0.01" name="glucose"
+                               placeholder="e.g. 95.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Haemoglobin (g/dL)</label>
+                        <input type="number" step="0.01" name="haemoglobin"
+                               placeholder="e.g. 13.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cholesterol (mg/dL)</label>
+                        <input type="number" step="0.01" name="cholesterol"
+                               placeholder="e.g. 180.0" required>
+                    </div>
+                </div>
+
+                <div class="form-note">
+                    🤖 AI will automatically generate health remarks based on blood test values.
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Save Patient & Generate AI Prediction
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

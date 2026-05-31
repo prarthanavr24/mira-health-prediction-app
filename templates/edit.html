@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Patient - MIRA</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">🏥 MIRA - Medical Intelligence Robotic Automation</div>
+        <a href="/" class="btn btn-secondary">← Back to Records</a>
+    </nav>
+
+    <div class="container">
+        <div class="form-card">
+            <h2 class="page-title">Edit Patient Record</h2>
+
+            {% if error %}
+            <div class="alert alert-error">⚠️ {{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name"
+                           value="{{ patient.full_name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dob"
+                           value="{{ patient.dob }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           value="{{ patient.email }}" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Glucose (mg/dL)</label>
+                        <input type="number" step="0.01" name="glucose"
+                               value="{{ patient.glucose }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Haemoglobin (g/dL)</label>
+                        <input type="number" step="0.01" name="haemoglobin"
+                               value="{{ patient.haemoglobin }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cholesterol (mg/dL)</label>
+                        <input type="number" step="0.01" name="cholesterol"
+                               value="{{ patient.cholesterol }}" required>
+                    </div>
+                </div>
+
+                <div class="form-note">
+                    🤖 AI will regenerate health remarks based on updated blood test values.
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Update Patient & Regenerate AI Prediction
+                </button>
+            </form>
+
+            <div class="current-remarks">
+                <strong>Current AI Remarks:</strong>
+                <p>{{ patient.remarks }}</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
